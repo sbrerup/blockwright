@@ -1,0 +1,367 @@
+/* Blockwright's look: the web client's dark palette on top of libadwaita.
+   libadwaita loads this file by itself (style.css next to the application's resources). */
+
+@define-color bw_bg #12151b;
+@define-color bw_panel #1a1e27;
+@define-color bw_panel_2 #212633;
+@define-color bw_panel_3 #2a3040;
+@define-color bw_line #2c3342;
+@define-color bw_line_strong #3a4357;
+@define-color bw_text #e6e9f0;
+@define-color bw_muted #98a1b3;
+@define-color bw_faint #6b7385;
+@define-color bw_accent #6ee7a8;
+@define-color bw_accent_ink #0c2a1b;
+@define-color bw_danger #ff7b7b;
+@define-color bw_warn #ffd166;
+
+/* libadwaita's own names, so its widgets follow. */
+@define-color window_bg_color @bw_bg;
+@define-color window_fg_color @bw_text;
+@define-color view_bg_color @bw_bg;
+@define-color view_fg_color @bw_text;
+@define-color headerbar_bg_color @bw_panel;
+@define-color headerbar_fg_color @bw_text;
+@define-color headerbar_backdrop_color @bw_panel;
+@define-color headerbar_border_color @bw_line;
+@define-color headerbar_shade_color @bw_line;
+@define-color sidebar_bg_color @bw_panel;
+@define-color sidebar_fg_color @bw_text;
+@define-color sidebar_backdrop_color @bw_panel;
+@define-color card_bg_color @bw_panel_2;
+@define-color card_fg_color @bw_text;
+@define-color popover_bg_color @bw_panel_2;
+@define-color popover_fg_color @bw_text;
+@define-color dialog_bg_color @bw_panel;
+@define-color dialog_fg_color @bw_text;
+@define-color accent_bg_color @bw_accent;
+@define-color accent_fg_color @bw_accent_ink;
+@define-color accent_color @bw_accent;
+@define-color destructive_color @bw_danger;
+@define-color warning_color @bw_warn;
+
+/* ---------------------------------------------------------------- text */
+
+window, popover, dialog {
+  font-size: 13px;
+}
+
+.muted { color: @bw_muted; }
+.faint { color: @bw_faint; font-size: 12px; }
+.small-text { font-size: 12px; }
+.strong { font-weight: 650; }
+.numeric { font-feature-settings: "tnum"; }
+.block-id { color: @bw_faint; font-family: monospace; font-size: 11px; }
+
+.section-title {
+  color: @bw_faint;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+
+.note {
+  padding: 7px 9px;
+  border-radius: 6px;
+  background-color: @bw_panel_2;
+  border: 1px solid @bw_line;
+  color: @bw_muted;
+  font-size: 12px;
+}
+
+.note.warn {
+  border-color: alpha(@bw_warn, 0.45);
+  color: #f3dca0;
+}
+
+/* ---------------------------------------------------------------- controls */
+
+button.small {
+  min-height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+button.small, .linked.seg > button, dropdown > button, menubutton > button {
+  border-radius: 6px;
+}
+
+button.danger { color: @bw_danger; }
+
+spinbutton.number {
+  min-height: 28px;
+  font-feature-settings: "tnum";
+}
+
+spinbutton.number > text { min-width: 28px; }
+
+spinbutton.number > button {
+  min-width: 18px;
+  padding: 0 2px;
+}
+
+checkbutton { padding: 2px 0; }
+checkbutton > label { padding: 0 4px; }
+
+.seg > button {
+  min-height: 26px;
+  padding: 0 9px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: @bw_muted;
+  background: none;
+  border: 1px solid @bw_line_strong;
+  border-right-width: 0;
+  border-radius: 0;
+}
+
+.seg > button:first-child { border-radius: 6px 0 0 6px; }
+.seg > button:last-child { border-radius: 0 6px 6px 0; border-right-width: 1px; }
+.seg > button:only-child { border-radius: 6px; }
+.seg > button:hover { color: @bw_text; background-color: alpha(@bw_text, 0.05); }
+.seg > button:checked { background-color: alpha(@bw_accent, 0.14); color: @bw_accent; }
+.seg.compact > button { min-height: 24px; padding: 0 7px; font-size: 12px; }
+dropdown.compact > button { min-height: 24px; padding: 0 7px; font-size: 12px; }
+
+.text-field {
+  background-color: @bw_bg;
+  border: 1px solid @bw_line;
+  border-radius: 6px;
+  padding: 6px 8px;
+}
+
+/* ---------------------------------------------------------------- header bar */
+
+headerbar { min-height: 44px; }
+headerbar menubar > item { padding: 5px 9px; border-radius: 6px; color: @bw_muted; }
+headerbar menubar > item:hover, headerbar menubar > item:selected { color: @bw_text; background-color: @bw_panel_3; }
+headerbar dropdown > button { min-height: 30px; padding: 0 8px; }
+
+entry.build-name {
+  background: none;
+  border-radius: 6px;
+  font-weight: 650;
+  box-shadow: none;
+  border: 1px solid transparent;
+  outline: none;
+}
+
+entry.build-name:hover { border-color: @bw_line_strong; }
+entry.build-name:focus-within { border-color: @bw_accent; background-color: @bw_bg; }
+
+/* ---------------------------------------------------------------- tools */
+
+.tool-rail {
+  background-color: @bw_panel;
+  border-right: 1px solid @bw_line;
+  padding: 8px 6px;
+}
+
+.tool-rail separator { margin: 5px 6px; background-color: @bw_line; }
+
+.tool-rail button {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: none;
+  box-shadow: none;
+  color: @bw_muted;
+}
+
+.tool-rail button:hover { background-color: @bw_panel_3; color: @bw_text; }
+
+.tool-rail button:checked {
+  background-color: alpha(@bw_accent, 0.14);
+  border-color: alpha(@bw_accent, 0.4);
+  color: @bw_accent;
+}
+
+.tool-key {
+  margin: 0 3px 1px 0;
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: normal;
+  color: @bw_faint;
+}
+
+.view-bar {
+  margin: 10px;
+  padding: 6px 10px;
+  background-color: alpha(@bw_panel, 0.94);
+  border: 1px solid @bw_line;
+  border-radius: 8px;
+}
+
+.view-bar.floating { border-color: @bw_warn; box-shadow: 0 8px 20px alpha(black, 0.4); }
+.view-bar.floating .bar-title { color: @bw_warn; }
+.view-bar.floating button.flat { min-width: 28px; min-height: 28px; padding: 0 4px; }
+.bar-title { font-weight: 650; }
+.view-bar scale { padding: 0 4px; }
+
+.hint-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: alpha(black, 0.62);
+  color: white;
+  font-size: 12px;
+}
+
+.hotbar {
+  margin: 12px;
+  padding: 5px;
+  background-color: alpha(@bw_panel, 0.94);
+  border: 1px solid @bw_line;
+  border-radius: 10px;
+}
+
+.hotbar > button {
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0;
+  background: none;
+  background-color: @bw_bg;
+  border: 2px solid @bw_line;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+.hotbar.tight > button { min-width: 26px; min-height: 26px; }
+.hotbar > button:hover { border-color: @bw_line_strong; }
+.hotbar > button:checked { border-color: @bw_accent; background-color: alpha(@bw_accent, 0.1); }
+
+.slot-number {
+  margin: 1px 0 0 3px;
+  font-family: monospace;
+  font-size: 9px;
+  font-weight: normal;
+  color: @bw_faint;
+}
+
+.empty-hint {
+  padding: 12px 18px;
+  border-radius: 10px;
+  background-color: alpha(@bw_bg, 0.72);
+}
+
+.empty-hint .strong { font-size: 15px; }
+
+.drop-hint {
+  margin: 10px;
+  border: 2px dashed @bw_accent;
+  border-radius: 14px;
+  background-color: alpha(@bw_accent, 0.08);
+  color: @bw_accent;
+  font-size: 18px;
+  font-weight: 650;
+}
+
+/* Messages stay clear of the hotbar and of the note above it. */
+toast { margin-bottom: 112px; }
+
+/* ---------------------------------------------------------------- side panel */
+
+.side-panel { background-color: @bw_panel; border-left: 1px solid @bw_line; }
+.tabs { border-bottom: 1px solid @bw_line; }
+
+.tabs > button {
+  padding: 7px 2px 6px;
+  background: none;
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+  box-shadow: none;
+  color: @bw_faint;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.tabs > button:hover { color: @bw_text; }
+.tabs > button:checked { color: @bw_accent; border-bottom-color: @bw_accent; }
+
+.panel-content { padding: 12px; }
+.palette-head { padding: 10px 10px 8px; border-bottom: 1px solid @bw_line; }
+.palette-recent { padding: 8px 8px 0; }
+
+button.chip {
+  min-height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid @bw_line;
+  background: none;
+  background-color: @bw_panel_2;
+  color: @bw_muted;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+button.chip:hover { color: @bw_text; }
+button.chip:checked { background-color: alpha(@bw_accent, 0.14); border-color: alpha(@bw_accent, 0.4); color: @bw_accent; }
+
+flowbox > flowboxchild { padding: 0; }
+
+gridview.palette { background: none; padding: 5px 6px; }
+gridview.palette > child { padding: 1.5px; background: none; border-radius: 6px; }
+
+button.palette-block {
+  min-width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: none;
+  background-color: @bw_bg;
+  box-shadow: none;
+}
+
+button.palette-block:hover { border-color: @bw_line_strong; background-color: @bw_panel_3; }
+button.palette-block.on { border-color: @bw_accent; background-color: alpha(@bw_accent, 0.14); }
+
+.newer {
+  min-width: 6px;
+  min-height: 6px;
+  margin: 3px;
+  border-radius: 999px;
+  background-color: @bw_warn;
+}
+
+.current-block-frame { border-top: 1px solid @bw_line; }
+.current-block { padding: 10px; }
+.material { padding: 4px 2px; border-bottom: 1px solid @bw_line; }
+
+/* ---------------------------------------------------------------- status bar */
+
+.status {
+  min-height: 25px;
+  padding: 0 12px;
+  background-color: @bw_panel;
+  border-top: 1px solid @bw_line;
+  color: @bw_muted;
+  font-size: 12px;
+  font-feature-settings: "tnum";
+}
+
+/* ---------------------------------------------------------------- dialogs */
+
+.dialog-content { padding: 6px 18px 18px; }
+.dialog-buttons { padding: 12px 16px; }
+
+button.format-card {
+  padding: 10px 12px;
+  border: 1px solid @bw_line;
+  border-radius: 8px;
+  background: none;
+  background-color: @bw_panel_2;
+  box-shadow: none;
+  font-weight: normal;
+}
+
+button.format-card:hover { border-color: @bw_line_strong; }
+button.format-card:checked { border-color: @bw_accent; background-color: alpha(@bw_accent, 0.12); }
+
+list.block-list { background: none; }
+list.block-list > row { padding: 3px 6px; border-radius: 5px; }
+
+.key-line { padding: 4px 0; border-bottom: 1px solid @bw_line; }
+.key { font-family: monospace; font-size: 11px; color: @bw_muted; }

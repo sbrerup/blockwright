@@ -28,6 +28,51 @@ jobs:
         with:
           path: dist
 
+  native:
+    # The Linux application in native/. Nothing waits for it: the site is published either way.
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: native
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install GTK, libadwaita and a virtual display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libgtk-4-dev libadwaita-1-dev desktop-file-utils appstream \
+            xvfb xauth dbus-x11 libgl1-mesa-dri libegl1 libgles2 adwaita-icon-theme librsvg2-common fonts-cantarell
+      # Installs the Rust version that rust-toolchain.toml names.
+      - run: rustup toolchain install
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.cargo/registry
+            native/target
+          key: native-${{ hashFiles('native/Cargo.lock', 'native/rust-toolchain.toml') }}
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+      - run: cargo build --release
+      - run: |
+          desktop-file-validate data/*.desktop
+          appstreamcli validate --no-net data/*.metainfo.xml
+      - name: Start it, open a build and take a picture
+        run: |
+          cargo run -q -p blockwright-core --example cottage -- target/cottage.litematic
+          scripts/run-headless.sh target/release/blockwright \
+            --size 1400x880 --screenshot target/shots/start.png --screenshot-delay 15000 target/cottage.litematic
+          test -s target/shots/start.png
+      - name: Pack it
+        run: |
+          mkdir -p target/package/blockwright
+          cp -r target/release/blockwright install.sh data target/package/blockwright/
+          tar -C target/package -czf target/blockwright-linux-x86_64.tar.gz blockwright
+      - uses: actions/upload-artifact@v7
+        with:
+          name: blockwright-linux-x86_64
+          path: native/target/blockwright-linux-x86_64.tar.gz
+
   publish:
     # Puts the site on GitHub Pages: only from main, and only when the build and the tests passed.
     if: github.ref == 'refs/heads/main'

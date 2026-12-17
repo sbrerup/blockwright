@@ -1,0 +1,6 @@
+# The Rust version the application is built, tested and linted with, here and in the ci workflow.
+# The Dockerfile names the same one.
+[toolchain]
+channel = "1.100.1"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

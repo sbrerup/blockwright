@@ -1,0 +1,30 @@
+[workspace]
+members = ["core", "app"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace.dependencies]
+blockwright-core = { path = "core" }
+flate2 = "1"
+indexmap = "2"
+png = "0.17"
+regex-lite = "0.1"
+rustc-hash = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+
+# The build itself (models, meshing, file formats) is far too slow without optimisation,
+# so the core is optimised in development builds as well.
+[profile.dev.package.blockwright-core]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+strip = true

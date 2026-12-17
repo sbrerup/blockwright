@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What is packed into the program. GTK finds style.css and the icons by these paths:
+     an application with the id io.github.sbrerup.Blockwright looks under /io/github/sbrerup/Blockwright. -->
+<gresources>
+  <gresource prefix="/io/github/sbrerup/Blockwright">
+    <file>style.css</file>
+    <!-- The application icon lives in native/data, where the installer takes it from too. -->
+    <file alias="icons/scalable/apps/io.github.sbrerup.Blockwright.svg">io.github.sbrerup.Blockwright.svg</file>
+    <!-- Lucide icons with their strokes turned into filled outlines by scripts/make-icons.py;
+         licence in data/icons/LICENSE-lucide.txt. -->
+    <file>icons/scalable/actions/lucide-arrow-up-from-line-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-blocks-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-box-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-camera-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-check-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-chevron-down-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-chevron-right-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-circle-question-mark-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-clipboard-paste-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-copy-plus-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-copy-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-crosshair-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-cuboid-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-download-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-eraser-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-eye-off-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-eye-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-file-plus-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-flip-horizontal-2-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-flip-vertical-2-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-focus-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-folder-open-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-grid-3x3-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-hand-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-house-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-image-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-info-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-keyboard-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-layers-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-list-checks-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-maximize-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-menu-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-minus-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-mouse-pointer-2-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-move-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-package-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-paint-bucket-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-paintbrush-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-panel-right-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-pencil-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-pipette-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-plus-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-redo-2-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-replace-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-rotate-ccw-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-rotate-cw-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-ruler-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-save-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-scan-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-scissors-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-search-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-settings-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-shapes-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-slash-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-sliders-horizontal-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-square-dashed-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-square-stack-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-trash-2-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-undo-2-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-upload-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-x-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-zoom-in-symbolic.svg</file>
+    <file>icons/scalable/actions/lucide-zoom-out-symbolic.svg</file>
+  </gresource>
+</gresources>

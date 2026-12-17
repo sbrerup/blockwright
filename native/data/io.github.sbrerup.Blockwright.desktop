@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Blockwright
+GenericName=Minecraft Build Editor
+Comment=Edit Minecraft builds and export them for Litematica, Axiom and WorldEdit
+Exec=blockwright %f
+Icon=io.github.sbrerup.Blockwright
+Terminal=false
+Categories=Graphics;3DGraphics;
+Keywords=Minecraft;Schematic;Litematica;Axiom;WorldEdit;Blueprint;Voxel;Blocks;
+StartupNotify=true

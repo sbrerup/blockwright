@@ -1,0 +1,23 @@
+[package]
+name = "blockwright"
+description = "An editor for Minecraft builds with export to Litematica, Axiom, Sponge and structure files"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+blockwright-core.workspace = true
+serde_json.workspace = true
+# The window: GTK 4 and libadwaita, at the versions Ubuntu 24.04 has (GTK 4.14, libadwaita 1.5).
+adw = { version = "0.9.2", package = "libadwaita", features = ["v1_5"] }
+gtk = { version = "0.11.5", package = "gtk4", features = ["v4_14"] }
+# The 3D view: OpenGL through glow, with the functions taken from the libepoxy GTK uses itself.
+glow = "0.18.0"
+libloading = "0.9.1"
+
+# Fetches the game's textures the first time the program starts.
+ureq = { version = "3", default-features = false, features = ["rustls", "gzip"] }
+
+[build-dependencies]
+# Packs data/ into the program (needs glib-compile-resources, part of GLib's development files).
+glib-build-tools = "0.22.8"

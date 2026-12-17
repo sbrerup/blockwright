@@ -1,6 +1,6 @@
 # Blockwright
 
-A browser editor for Minecraft builds with export to Litematica, Axiom, Sponge and structure files. TypeScript, React, three.js, Vite; no server side. `README.md` describes what it does; this file is for working on the code.
+An editor for Minecraft builds with export to Litematica, Axiom, Sponge and structure files, in two forms that do the same: one for the browser (TypeScript, React, three.js, Vite; no server side) and a native application for Linux in `native/` (Rust, GTK 4, libadwaita, OpenGL). `README.md` describes what it does; this file is for working on the code. The sections up to "The Linux application" are about the browser editor; "Things to know" holds for both.
 
 ## Commands
 
@@ -34,6 +34,34 @@ It builds with the mouse and keyboard, exports every format for several game ver
 
 Eight format tests read real files that are not in the repository, and skip without them: blueprints saved by Axiom (in `samples/`, from the public `Rytale/Axiom-blueprints` collection) and structure files from the game for several versions (in `vanilla/`, from mcmeta's `data` branches). `BLOCKWRIGHT_REFERENCE_DIR` names the folder that holds both (default `/tmp/ref`); `test/formats/axiom.test.ts` and `structure.test.ts` name the files they read. Do not commit such files: they are other people's work.
 
+## The Linux application
+
+Everything is in `native/`, a Cargo workspace of two crates:
+
+- `core` (`blockwright-core`) is the editor without a window, module for module a port of `src/core`, `src/formats`, `src/render` and `src/editor`. Its tests are ports as well, plus `tests/walkthrough.rs`, which drives the editor with pointer and key events like the browser walk-through does.
+- `app` (`blockwright`) is the window. `ui.rs` holds it together: a handler changes the editor through `ui::act` or `ui::edit`, and `Ui::sync` then hands the parts of the state that changed to the header, the bars, the panel and the status bar. Nothing is drawn while nothing changes (`Ui::wake`).
+
+**The two editors are kept alike by hand.** A change to a tool, a format or a placement rule in one belongs in the other too. `src/data` is shared: `native/core` builds it into the program.
+
+Build, test and run it in the container from `native/Dockerfile`, with the repository mounted:
+
+```sh
+docker build -t blockwright-native native/
+alias bw='docker run --rm -v "$PWD:/src" -v blockwright-cargo:/usr/local/cargo/registry -w /src/native blockwright-native'
+bw cargo test
+bw cargo fmt --check
+bw cargo clippy --all-targets -- -D warnings
+bw cargo build --release
+```
+
+The render tests and parts of the walk-through use the game's textures when `BLOCKWRIGHT_ASSETS_DIR` names a folder that has them (the application keeps them in `~/.cache/blockwright/<version>`), and the format tests use the reference files above; they skip what is missing.
+
+Look at the window as well. `scripts/run-headless.sh` runs the program on a virtual display with software OpenGL; its first lines explain how to take a picture of the window (`--screenshot`) and how to use it with mouse and keyboard from a script (`-c`). `cargo run -p blockwright-core --example cottage -- target/cottage.litematic` makes a build to open, and with a number after the file a whole village.
+
+- Minimum versions are those of Ubuntu 24.04: GTK 4.14 and libadwaita 1.5. The `v4_14` and `v1_5` features in `app/Cargo.toml` hold the code to them.
+- The view draws with OpenGL 3.3 or OpenGL ES 3.0, whichever GTK offers. `GDK_DEBUG=gl-disable-gles` makes it take the first; try both after a change to a shader.
+- `rust-toolchain.toml` and `Dockerfile` name the Rust version; change them together.
+
 ## Things to know
 
 - **Directions** are numbered 0 down, 1 up, 2 north (−z), 3 south (+z), 4 west (−x), 5 east (+x), as in the game. A quarter turn is clockwise seen from above and takes (x, z) to (−z, x).
@@ -48,5 +76,7 @@ Eight format tests read real files that are not in the repository, and skip with
 - **Wording in the interface** is plain and says what happens ("Turn clockwise", "Only the selected area"). Compass words (east–west, north–south) rather than axis letters.
 
 ## Not verified
+
+The Linux application has run only on virtual displays (X11 and Wayland) with software OpenGL: not yet on a graphics card or under a real desktop.
 
 Nothing written by the editor has been opened in the game with Litematica, Axiom or WorldEdit. The files are checked against other libraries and against real files (see `README.md`). If something does not load in the game, start with the format tests and a file the mod itself saved.

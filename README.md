@@ -1,6 +1,6 @@
 # Blockwright
 
-An editor for Minecraft builds that runs in the browser. You build with the real blocks in a 3D view and export the result as a schematic for **Litematica** or a blueprint for **Axiom**, or as a Sponge schematic (WorldEdit, FastAsyncWorldEdit) or a vanilla structure file. Files of all four kinds can be opened and edited as well.
+An editor for Minecraft builds that runs in the browser, and as [an application of its own on Linux](#the-linux-application). You build with the real blocks in a 3D view and export the result as a schematic for **Litematica** or a blueprint for **Axiom**, or as a Sponge schematic (WorldEdit, FastAsyncWorldEdit) or a vanilla structure file. Files of all four kinds can be opened and edited as well.
 
 **Open the editor: <https://sbrerup.github.io/blockwright/>**
 
@@ -21,6 +21,29 @@ Everything happens on your own device. A build is saved in the browser as you wo
 - **Export for a chosen game version** from 1.18.2 to 26.4. Blocks the chosen version does not have are marked in the palette and listed before you export.
 
 `?` in the editor shows all keyboard and mouse controls.
+
+## The Linux application
+
+`native/` holds the same editor as a native application: a GTK window with its own OpenGL view, without a browser inside. It has the same tools, keys and file formats, and beyond that:
+
+- It opens and saves files where you want them, remembers the folder, and opens a schematic given on the command line or dropped on the window.
+- The build is saved in `~/.local/share/blockwright` as you work, and the game's textures are kept in `~/.cache/blockwright`.
+
+![The Linux application with a cottage that was opened from a file](docs/native.png)
+
+It needs GTK 4.14 and libadwaita 1.5 or newer, which Ubuntu 24.04, Debian 13, Fedora 40 and later versions have.
+
+Every run of the [ci workflow](https://github.com/sbrerup/blockwright/actions/workflows/ci.yml) keeps a package with the finished program, `blockwright-linux-x86_64`. Unpack it and run `./install.sh`, which puts Blockwright in the applications menu of the current user (`./install.sh --help` has the other options).
+
+To build it yourself with Docker, without Rust on the machine:
+
+```sh
+docker build -t blockwright-native native/
+docker run --rm -v "$PWD:/src" -w /src/native blockwright-native cargo build --release
+native/install.sh
+```
+
+Or with Rust 1.92 or newer and the development files of GTK and libadwaita (`libgtk-4-dev` and `libadwaita-1-dev` on Debian and Ubuntu): `cd native && cargo run --release`.
 
 ## Formats
 
@@ -64,7 +87,7 @@ docker build -t blockwright . && docker run --rm -p 8080:8080 blockwright
 
 The game's textures and models are not part of this repository. When the editor starts, it downloads them from [misode/mcmeta](https://github.com/misode/mcmeta), a public copy of the data in the game's files, and keeps them in the browser's cache. Without a connection the blocks are drawn in plain colours, and editing and exporting work as usual.
 
-What is in the repository is a list of the blocks with their properties, an average colour per block, and the game versions (`src/data`). `npm run gen:data` writes these files anew from mcmeta; run it when a new Minecraft version is out.
+What is in the repository is a list of the blocks with their properties, an average colour per block, and the game versions (`src/data`), which the web editor and the Linux application share. `npm run gen:data` writes these files anew from mcmeta; run it when a new Minecraft version is out.
 
 ## How the code is laid out
 
@@ -76,6 +99,8 @@ What is in the repository is a list of the blocks with their properties, an aver
 | `src/editor` | The editor's state and the tools |
 | `src/ui` | The interface (React) |
 | `test` | Unit tests, and a walk through the running editor in a browser (`test/e2e`) |
+| `native/core` | The Linux application without its window, in Rust: the same parts as `src/core`, `src/formats`, `src/render` and `src/editor`, with their tests |
+| `native/app` | Its window: GTK 4, libadwaita and OpenGL |
 
 `AGENTS.md` has more for those who work on the code.
 

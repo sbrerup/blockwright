@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.sbrerup.Blockwright</id>
+  <name>Blockwright</name>
+  <summary>Editor for Minecraft builds</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <!-- The repository has no licence yet; put its SPDX name here once it has one. -->
+  <project_license>LicenseRef-proprietary</project_license>
+  <developer id="io.github.sbrerup">
+    <name>sbrerup</name>
+  </developer>
+  <description>
+    <p>
+      Build with the real blocks of Minecraft in a 3D view and export the result as a
+      schematic for Litematica, a blueprint for Axiom, a Sponge schematic for WorldEdit and
+      FastAsyncWorldEdit, or a vanilla structure file. Files of all four kinds can be opened
+      and edited as well.
+    </p>
+    <ul>
+      <li>The game's own block shapes and textures: stairs, slabs, fences, walls, panes, doors, plants, glass and water look the way they do in the game</li>
+      <li>Tools to place, erase, brush, draw lines and shapes, fill, extrude a surface, pick a block and select a box</li>
+      <li>Blocks are placed the way the game places them, and fences, walls, panes and stairs join their neighbours</li>
+      <li>Selections to copy, cut, paste, move, turn, mirror, stack, hollow out and replace</li>
+      <li>Mirror while building, layers to work on the inside, and a materials list</li>
+      <li>Undo and redo for everything; the build is kept between sessions</li>
+      <li>Export for a chosen game version from 1.18.2 on</li>
+    </ul>
+    <p>
+      The game's textures and block models are downloaded when the editor first starts and
+      kept on the computer. A build stays on the computer and is never uploaded.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.sbrerup.Blockwright.desktop</launchable>
+  <url type="homepage">https://github.com/sbrerup/blockwright</url>
+  <url type="bugtracker">https://github.com/sbrerup/blockwright/issues</url>
+  <categories>
+    <category>Graphics</category>
+    <category>3DGraphics</category>
+  </categories>
+  <keywords>
+    <keyword>Minecraft</keyword>
+    <keyword>Schematic</keyword>
+    <keyword>Litematica</keyword>
+    <keyword>Axiom</keyword>
+    <keyword>WorldEdit</keyword>
+  </keywords>
+  <provides>
+    <binary>blockwright</binary>
+  </provides>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-17"/>
+  </releases>
+</component>
